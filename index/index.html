@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miss Video Surprise</title>
+<style>
+/* --- BODY & COMMON --- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    background: linear-gradient(120deg, #fce4ec, #f8bbd0);
+    color: #333;
+    transition: background 1s;
+}
+section {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    text-align: center;
+    padding-top: 50px;
+    transition: opacity 0.6s;
+}
+section.active { display: block; opacity: 1; }
+
+/* --- BUTTON --- */
+.btn {
+    padding: 12px 25px;
+    margin: 15px;
+    font-size: 18px;
+    background: #ff4081;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn:hover {
+    transform: scale(1.2);
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+}
+
+/* --- INTRO BLOBS --- */
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: floatBlob 6s infinite ease-in-out alternate;
+}
+.blob.one { width:120px; height:120px; background:#ff80ab; top:10%; left:10%; animation-delay:0s; }
+.blob.two { width:150px; height:150px; background:#f48fb1; top:50%; left:70%; animation-delay:1s; }
+.blob.three { width:100px; height:100px; background:#f06292; top:75%; left:30%; animation-delay:2s; }
+@keyframes floatBlob {
+    0% { transform: translateY(0px) rotate(0deg);}
+    50% { transform: translateY(-20px) rotate(10deg);}
+    100% { transform: translateY(0px) rotate(0deg);}
+}
+
+/* --- PAGE 2 FLOATING SHAPES --- */
+.float {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: floatShape 5s infinite ease-in-out alternate;
+}
+.float.one { width:80px; height:80px; background:#ff80ab; top:10%; left:20%; animation-delay:0s;}
+.float.two { width:60px; height:60px; background:#f48fb1; top:60%; left:50%; animation-delay:1s;}
+.float.three { width:100px; height:100px; background:#f06292; top:40%; left:80%; animation-delay:2s;}
+@keyframes floatShape {
+    0% { transform: translateY(0px) rotate(0deg);}
+    50% { transform: translateY(-30px) rotate(20deg);}
+    100% { transform: translateY(0px) rotate(0deg);}
+}
+
+/* --- HEARTS FOR VIDEO --- */
+.heart {
+    position: absolute;
+    font-size: 35px;
+    animation: floatHeart 4s infinite ease-in;
+}
+@keyframes floatHeart {
+    0% { transform: translateY(0) scale(1); opacity: 1;}
+    50% { transform: translateY(-250px) scale(1.2); opacity: 0.8;}
+    100% { transform: translateY(-500px) scale(1.5); opacity: 0;}
+}
+
+/* --- VIDEO BOX --- */
+.video-box video {
+    width: 80%;
+    max-width: 600px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+.video-box h1 {
+    animation: textPop 0.8s ease-in-out forwards;
+}
+@keyframes textPop {
+    0% { transform: scale(0.5); opacity:0;}
+    100% { transform: scale(1); opacity:1;}
+}
+
+/* --- BOX STYLING --- */
+.box {
+    position: relative;
+    z-index: 10;
+}
+h1 { font-size: 3em; color:#d81b60; text-shadow: 2px 2px #ffc1e3;}
+p { font-size: 1.2em; color:#880e4f; }
+</style>
+</head>
+<body>
+
+<!-- --- INTRO SECTION --- -->
+<section id="intro" class="active">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+    <div class="blob three"></div>
+
+    <div class="intro-box">
+        <h1>Hii! I have a surprise for you!! 😳💖</h1>
+        <p>Hope you like it bruh HAHA</p>
+        <button class="btn" onclick="showSection('question')">Enter ➤</button>
+    </div>
+</section>
+
+<!-- --- QUESTION SECTION --- -->
+<section id="question">
+    <div class="float one"></div>
+    <div class="float two"></div>
+    <div class="float three"></div>
+
+    <div class="box">
+        <h1>Miss mo?</h1>
+        <button class="btn" id="yesBtn">YES 😍</button>
+        <button class="btn" id="noBtn">NO 😳</button>
+    </div>
+</section>
+
+<!-- --- VIDEO SECTION --- -->
+<section id="video">
+    <div class="heart" style="left:10%; animation-delay:0s">❤</div>
+    <div class="heart" style="left:25%; animation-delay:0.5s">❤</div>
+    <div class="heart" style="left:50%; animation-delay:1s">❤</div>
+    <div class="heart" style="left:70%; animation-delay:1.5s">❤</div>
+    <div class="heart" style="left:85%; animation-delay:2s">❤</div>
+
+    <div class="video-box">
+        <h1>AHHH SO YOU MISS ME PALA AHH?? 😳💖</h1>
+        <video controls autoplay>
+            <source src="vedio.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+    </div>
+</section>
+
+<script>
+// --- SECTION SWITCHING ---
+function showSection(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+// YES button -> grow then go to video
+const yesBtn = document.getElementById('yesBtn');
+yesBtn.addEventListener('click', () => {
+    yesBtn.style.transform = 'scale(1.5)';
+    setTimeout(() => showSection('video'), 500);
+});
+
+// NO button -> dodge randomly
+const noBtn = document.getElementById('noBtn');
+noBtn.addEventListener('mouseenter', () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+});
+</script>
+
+</body>
+</html>
